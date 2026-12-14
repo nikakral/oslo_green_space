@@ -1,0 +1,38 @@
+# Secrets and local settings
+.env
+.env.*
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+client_secret*.json
+.config/
+.claude/
+
+# Environments
+env/
+venv/
+.venv/
+__pycache__/
+renv/library/
+renv/staging/
+renv/local/
+
+# Large or derived data
+data/raw/*.gpkg
+data/raw/*.zip
+data/processed/*
+!data/processed/population.csv
+!data/processed/income.csv
+!data/processed/residential_area.csv
+!data/processed/image_counts.csv
+outputs/
+
+# System files
+.DS_Store
+Rplots.pdf
+*.aux.xml
