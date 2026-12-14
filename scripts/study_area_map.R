@@ -102,6 +102,29 @@ edge <- c(x = 0.004, y = 0.0015)
 in_inset_core <- with(label_pts, x > inset_box["xmin"] + edge["x"] & x < inset_box["xmax"] - edge["x"] &
                                  y > inset_box["ymin"] + edge["y"] & y < inset_box["ymax"] - edge["y"])
 
+
+# ── Scale bar ────────────────────────────────────────────────────────────────
+# Drawn in lon/lat. Tick positions in km are converted to degrees of longitude
+# at the latitude of the bar (exact there, within 1 % across the map).
+scale_bar <- function(x0, y0, ticks, lat = y0, height = 0.0012, text_size = 2.3) {
+  deg_per_km <- 1 / (111.32 * cos(lat * pi / 180))
+  xs <- x0 + ticks * deg_per_km
+  n  <- length(ticks) - 1
+  pad_x <- (xs[length(xs)] - xs[1]) * 0.06
+  list(
+    annotate("rect", xmin = xs[1] - pad_x, xmax = xs[length(xs)] + pad_x * 2.2,
+             ymin = y0 - height * 1.2, ymax = y0 + height * 4.2,
+             fill = "white", colour = NA, alpha = 0.85),
+    annotate("rect", xmin = xs[-length(xs)], xmax = xs[-1],
+             ymin = y0, ymax = y0 + height,
+             fill = rep(c("grey20", "white"), length.out = n),
+             colour = "grey20", linewidth = 0.25),
+    annotate("text", x = xs, y = y0 + height + height * 0.9,
+             label = c(ticks[-length(ticks)], paste(ticks[length(ticks)], "km")),
+             size = text_size, colour = "grey15", vjust = 0)
+  )
+}
+
 # ── Main map ─────────────────────────────────────────────────────────────────
 base_map <- function(xlim, ylim, labels, label_size) {
   ggplot() +
@@ -122,13 +145,15 @@ map_main <- base_map(xlim = c(10.62, 10.95), ylim = c(59.80, 60.01),
                      labels = label_pts[!in_inset_core, ], label_size = 2.1) +
   annotate("rect", xmin = inset_box["xmin"], xmax = inset_box["xmax"],
            ymin = inset_box["ymin"], ymax = inset_box["ymax"],
-           fill = NA, colour = "grey20", linewidth = 0.4)
+           fill = NA, colour = "grey20", linewidth = 0.4) +
+  scale_bar(x0 = 10.872, y0 = 59.8035, ticks = c(0, 1, 2, 4), height = 0.0018)
 
 map_inset <- base_map(xlim = inset_box[c("xmin", "xmax")],
                       ylim = inset_box[c("ymin", "ymax")],
                       labels = label_pts[in_inset_core, ], label_size = 2.3) +
   theme(panel.border = element_rect(fill = NA, colour = "grey20", linewidth = 0.6),
-        plot.background = element_rect(fill = "white", colour = NA))
+        plot.background = element_rect(fill = "white", colour = NA)) +
+  scale_bar(x0 = 10.6975, y0 = 59.9017, ticks = c(0, 0.5, 1), height = 0.0004, text_size = 2.0)
 
 # ── Code–name key, grouped by zone ───────────────────────────────────────────
 key <- label_pts %>%

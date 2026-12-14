@@ -114,7 +114,7 @@ Rscript scripts/export_tables.R
 | Tables C.1, C.2 and C.3 | `outputs/tables/correlation_socio_variables.tex`, `correlation_pearson_0_3_main.tex`, `correlation_spearman_0_3_main.tex` |
 | Tables D.1 to D.4 | `outputs/tables/sensitivity_2013_*.tex` |
 
-The aerial photos in Figures 11 to 14 are not produced by the code.
+The aerial photos in Figures 11 to 21 are not produced by the code.
 
 `analysis.R` also writes `outputs/figure_index.csv`, which lists each saved figure with a description of how it was calculated.
 
